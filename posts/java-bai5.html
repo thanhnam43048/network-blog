@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bài 5: Mảng (Arrays) trong Java | Nguyễn Thành Nam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--primary:#6366f1;--border:#e5e7eb;--grad:linear-gradient(135deg,#667eea,#764ba2);--dark:#0f172a;--gray:#64748b;--light:#f8fafc}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--dark);background:var(--light)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    .navbar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--border);z-index:10}
+    .navbar .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .nav-links{list-style:none;display:flex;gap:20px}
+    .btn{padding:8px 14px;border-radius:999px;border:2px solid var(--primary);color:#6366f1;font-weight:600}
+    .btn:hover{background:#6366f1;color:#fff}
+    main.article{padding:28px 0;display:grid;grid-template-columns:1fr;gap:24px}
+    .content{background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px}
+    h1{font-size:2rem;margin:6px 0 8px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .meta{color:var(--gray);margin-bottom:6px}
+    .footer{background:#0f172a;color:#cbd5e1;margin-top:36px}
+    .footer .wrap{padding:22px 0;display:flex;justify-content:space-between}
+    /* Markdown content */
+    .markdown h1,.markdown h2,.markdown h3,.markdown h4{margin:18px 0 8px}
+    .markdown p{margin:10px 0;line-height:1.75;color:#1f2937}
+    .markdown code{background:#0b1220;color:#e5e7eb;padding:2px 6px;border-radius:6px}
+    .markdown pre{background:#0b1220;color:#e5e7eb;padding:14px;border-radius:12px;overflow:auto;margin:12px 0}
+    .markdown pre code{background:transparent;padding:0}
+    .markdown ul,.markdown ol{margin:10px 0 10px 22px}
+    .breadcrumbs a{color:#6366f1}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container wrap">
+      <a class="brand" href="../index.html">Nguyễn Thành Nam</a>
+      <ul class="nav-links">
+        <li><a href="../blog.html">Blog</a></li>
+      </ul>
+      <a class="btn" href="../index.html#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main class="article container">
+    <div class="content">
+      <div class="breadcrumbs"><a href="../blog.html">Blog</a> / Bài 5: Mảng (Arrays) trong Java</div>
+      <h1>Bài 5: Mảng (Arrays) trong Java</h1>
+      <div class="meta">2024-10-05 • Java</div>
+      <article id="md" class="markdown"></article>
+      <p style="margin-top:16px"><a class="btn" href="../blog.html">← Quay lại Blog</a></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container wrap">
+      <div>© 2025 Nguyễn Thành Nam</div>
+      <div><a href="../index.html" style="color:#a5b4fc">Home</a></div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script>
+    const MD = `---
+title: "Bài 5: Mảng (Arrays) trong Java"
+description: "Tìm hiểu về mảng, cách khai báo, khởi tạo và thao tác với mảng trong Java"
+date: 2024-10-05
+category: "Java"
+tags: ["java", "arrays", "mảng", "cơ bản"]
+---
+
+## Giới thiệu về Mảng
+
+Mảng là một cấu trúc dữ liệu lưu trữ nhiều giá trị cùng kiểu dữ liệu trong một biến duy nhất. Mảng trong Java có kích thước cố định và các phần tử được truy xuất thông qua chỉ số (index).
+
+## Khai báo và Khởi tạo Mảng
+
+### Cách 1: Khai báo rồi khởi tạo
+
+\`\`\`java
+// Khai báo mảng
+int[] numbers;
+
+// Khởi tạo mảng với 5 phần tử
+numbers = new int[5];
+
+// Gán giá trị cho từng phần tử
+numbers[0] = 10;
+numbers[1] = 20;
+numbers[2] = 30;
+numbers[3] = 40;
+numbers[4] = 50;
+\`\`\`
+
+### Cách 2: Khai báo và khởi tạo cùng lúc
+
+\`\`\`java
+// Khởi tạo mảng với giá trị ban đầu
+int[] numbers = {10, 20, 30, 40, 50};
+
+// Hoặc
+String[] fruits = {"Táo", "Cam", "Chuối", "Xoài"};
+\`\`\`
+
+## Truy xuất và Duyệt Mảng
+
+### Truy xuất phần tử theo index
+
+\`\`\`java
+int[] numbers = {10, 20, 30, 40, 50};
+
+// Lấy phần tử đầu tiên
+System.out.println(numbers[0]); // 10
+
+// Lấy phần tử cuối cùng
+System.out.println(numbers[numbers.length - 1]); // 50
+\`\`\`
+
+### Duyệt mảng bằng vòng lặp for
+
+\`\`\`java
+int[] numbers = {10, 20, 30, 40, 50};
+
+// Duyệt bằng for thông thường
+for (int i = 0; i < numbers.length; i++) {
+    System.out.println("Phần tử thứ " + i + ": " + numbers[i]);
+}
+
+// Duyệt bằng for-each
+for (int num : numbers) {
+    System.out.println(num);
+}
+\`\`\`
+
+## Mảng Đa Chiều
+
+### Mảng 2 chiều (Ma trận)
+
+\`\`\`java
+// Khai báo mảng 2 chiều
+int[][] matrix = {
+    {1, 2, 3},
+    {4, 5, 6},
+    {7, 8, 9}
+};
+
+// Truy xuất phần tử
+System.out.println(matrix[1][2]); // 6
+
+// Duyệt mảng 2 chiều
+for (int i = 0; i < matrix.length; i++) {
+    for (int j = 0; j < matrix[i].length; j++) {
+        System.out.print(matrix[i][j] + " ");
+    }
+    System.out.println();
+}
+\`\`\`
+
+## Các Thao Tác Thường Gặp
+
+### Tìm giá trị lớn nhất, nhỏ nhất
+
+\`\`\`java
+int[] numbers = {45, 23, 67, 12, 89, 34};
+
+int max = numbers[0];
+int min = numbers[0];
+
+for (int num : numbers) {
+    if (num > max) max = num;
+    if (num < min) min = num;
+}
+
+System.out.println("Giá trị lớn nhất: " + max); // 89
+System.out.println("Giá trị nhỏ nhất: " + min); // 12
+\`\`\`
+
+### Tính tổng và trung bình
+
+\`\`\`java
+int[] scores = {85, 90, 78, 92, 88};
+
+int sum = 0;
+for (int score : scores) {
+    sum += score;
+}
+
+double average = (double) sum / scores.length;
+
+System.out.println("Tổng điểm: " + sum);
+System.out.println("Điểm trung bình: " + average);
+\`\`\`
+
+## Sao chép Mảng
+
+\`\`\`java
+int[] original = {1, 2, 3, 4, 5};
+
+// Cách 1: Sử dụng vòng lặp
+int[] copy1 = new int[original.length];
+for (int i = 0; i < original.length; i++) {
+    copy1[i] = original[i];
+}
+
+// Cách 2: Sử dụng Arrays.copyOf()
+int[] copy2 = Arrays.copyOf(original, original.length);
+
+// Cách 3: Sử dụng clone()
+int[] copy3 = original.clone();
+\`\`\`
+
+## Bài Tập Thực Hành
+
+1. Viết chương trình nhập vào n số nguyên và tìm số lớn thứ hai
+2. Tạo mảng chứa 10 số nguyên ngẫu nhiên và sắp xếp tăng dần
+3. Viết chương trình đảo ngược một mảng
+4. Tìm và in ra các số nguyên tố trong một mảng
+5. Tạo ma trận đơn vị kích thước n x n
+
+## Lưu Ý Quan Trọng
+
+- Chỉ số mảng bắt đầu từ 0
+- Truy xuất vượt quá kích thước mảng sẽ gây lỗi \`ArrayIndexOutOfBoundsException\`
+- Mảng trong Java có kích thước cố định, không thể thay đổi sau khi khởi tạo
+- Sử dụng \`array.length\` để lấy độ dài mảng`;
+    document.getElementById('md').innerHTML = marked.parse(MD);
+  </script>
+</body>
+</html>

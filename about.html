@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — Nguyễn Thành Nam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root{
+      --primary:#111827; --accent:#5b6bff; --ink:#0f172a; --muted:#475569;
+      --light:#ffffff; --bg:#f6f7fb; --line:#e5e7eb;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+    a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
+    .page{max-width:1080px;margin:28px auto;padding:0 18px}
+    .card{background:var(--light);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px rgba(2,6,23,.04)}
+    .header{display:flex;align-items:center;gap:20px;padding:22px;border-bottom:1px solid var(--line)}
+    .header .avatar{width:120px;height:120px;border-radius:50%;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.08);flex:0 0 auto}
+    .header h1{font-size:2rem;letter-spacing:.5px}
+    .header .role{color:#64748b;font-weight:600;margin-top:4px}
+    .content{display:grid;grid-template-columns:320px 1fr}
+    @media (max-width:920px){.content{grid-template-columns:1fr}}
+    .left{border-right:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:22px}
+    .right{padding:22px 22px 28px;display:flex;flex-direction:column;gap:22px}
+    .block h3{font-size:1.05rem;letter-spacing:.5px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+    .block h3 i{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;background:#f2f4ff;color:#334155;border:1px solid #dfe3ff}
+    .list{display:grid;gap:12px}
+    .item-title{font-weight:700}
+    .item-sub{color:#64748b;font-size:.95rem}
+    .hr{height:1px;background:var(--line);margin:8px 0}
+    .contact a{display:flex;gap:10px;align-items:center;color:#0f172a}
+    .contact a i{color:#334155;width:18px}
+    .timeline{display:grid;gap:16px}
+    .exp{display:grid;grid-template-columns:120px 1fr;gap:16px}
+    .exp .time{font-weight:700;color:#111827}
+    .exp .where{font-weight:700}
+    .exp .pos{color:#334155;font-weight:600}
+    .exp p{color:#334155;margin-top:6px;line-height:1.7}
+    @media (max-width:620px){.exp{grid-template-columns:1fr}}
+    .bars{display:grid;gap:12px}
+    .bar .label{display:flex;justify-content:space-between;font-weight:600}
+    .track{height:8px;border-radius:999px;background:#eef2f7;overflow:hidden}
+    .fill{height:100%;background:#2b2f36}
+    .fill.brand{background:#0f172a}
+    .fill.accent{background:#6b7280}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:.9rem;color:#334155;background:#fff}
+    .actions{display:flex;gap:12px;margin-top:10px}
+    .btn{padding:10px 16px;border-radius:10px;border:2px solid #0f172a;color:#0f172a;font-weight:700;transition:.2s;background:#fff}
+    .btn:hover{background:#0f172a;color:#fff}
+    .btn.light{border-color:#94a3b8;color:#475569}
+    .btn.light:hover{background:#0f172a;color:#fff;border-color:#0f172a}
+  </style>
+</head>
+<body>
+  <main class="page card">
+    <!-- Header -->
+    <header class="header">
+      <div class="avatar">
+        <img src="https://scontent.fsgn2-7.fna.fbcdn.net/v/t39.30808-1/537623098_1535954264511958_6413472287542235199_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=100&ccb=1-7&_nc_sid=1d2534&_nc_ohc=Or-UQaQUXyQQ7kNvwETyxS3&_nc_oc=Adl0df7rPnDhb35AgQ-2HUoY7lTJB0niCU_c7LOtHhqZnh8urMZfe8eYmybFIimHhrXV6YgZ5al-O9VqDRjLfoW0&_nc_zt=24&_nc_ht=scontent.fsgn2-7.fna&_nc_gid=lFLOxpeBsDN9raQehESdng&oh=00_AfcMhrMclD1_CQb8zP9PNxp53VLoknVig23SwkntfulS4A&oe=690153C2" alt="Nguyễn Thành Nam">
+      </div>
+      <div>
+        <h1>NGUYỄN THÀNH NAM</h1>
+        <div class="role">WEB & NETWORK DEVELOPER</div>
+        <div class="actions">
+          <a class="btn" href="index.html">Trang chủ</a>
+          <a class="btn light" href="blog.html">Blog</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- LEFT -->
+      <aside class="left">
+        <!-- Contact -->
+        <section class="block">
+          <h3><i class="fa-solid fa-phone"></i> LIÊN HỆ</h3>
+          <div class="list contact">
+            <a href="tel:+84386310124" target="_blank"><i class="fa-solid fa-mobile-screen"></i> +84 386 310 124</a>
+            <a href="mailto:thanhnam43048@gmail.com"><i class="fa-solid fa-envelope"></i> thanhnam43048@gmail.com</a>
+            <a href="https://github.com/thanhnam43048" target="_blank"><i class="fa-brands fa-github"></i> github.com/thanhnam43048</a>
+            <a href="https://www.facebook.com/ngthnhhnam/" target="_blank"><i class="fa-brands fa-facebook-f"></i> facebook.com/ngthnhhnam</a>
+            <a href="https://www.tiktok.com/@ngthnhhnam" target="_blank"><i class="fa-brands fa-tiktok"></i> tiktok.com/@ngthnhhnam</a>
+            <div class="hr"></div>
+            <div class="item-sub"><i class="fa-solid fa-location-dot"></i> Ho Chi Minh City, Vietnam</div>
+          </div>
+        </section>
+
+        <!-- Education -->
+        <section class="block">
+          <h3><i class="fa-solid fa-graduation-cap"></i> HỌC VẤN</h3>
+          <div class="list">
+            <div>
+              <div class="item-title">ĐẠI HỌC CÔNG NGHỆ TP.HCM (HUTECH)</div>
+              <div class="item-sub">Công nghệ phần mềm • 2022 – 2026</div>
+            </div>
+          </div>   
+        </section>
+
+        <!-- Certificates -->
+        <section class="block">
+          <h3><i class="fa-solid fa-certificate"></i> CHỨNG CHỈ</h3>
+          <div class="list">
+            <div>
+              <div class="item-title">JavaScript Essentials 2</div>
+              <div class="item-sub">Modern JS, module, async, OOP basics</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Referrers (empty as requested) -->
+        <section class="block">
+          <h3><i class="fa-solid fa-user-check"></i> NGƯỜI GIỚI THIỆU</h3>
+          <div class="item-sub" style="color:#94a3b8">Đang cập nhật</div>
+        </section>
+      </aside>
+
+      <!-- RIGHT -->
+      <section class="right">
+        <!-- Intro -->
+        <section class="block">
+          <h3><i class="fa-solid fa-circle-info"></i> GIỚI THIỆU VỀ TÔI</h3>
+          <p class="item-sub" style="color:#111827">
+            Mình theo đuổi hướng phát triển <strong>web & backend</strong> với nền tảng mạng vững chắc. Ưu tiên kiến trúc
+            sạch, API rõ ràng, trải nghiệm mượt và vận hành ổn định. Hứng thú với <strong>real-time</strong> (WebSocket),
+            tối ưu HTTP, bảo mật, logging/monitoring và tự động hoá triển khai.
+          </p>
+        </section>
+
+        <!-- Experience -->
+        <section class="block">
+          <h3><i class="fa-solid fa-briefcase"></i> KINH NGHIỆM</h3>
+          <div class="timeline">
+            <div class="exp">
+              <div class="time">2022 — Nay</div>
+              <div>
+                <div class="where">Đại học Công nghệ TP.HCM (HUTECH)</div>
+                <p>Thực hiện các dự án web Frontend/Backend, xây dựng REST API bằng Node.js/Express, thiết kế DB,
+                  triển khai demo trên VPS; tham gia hoạt động nhóm, thuyết trình kỹ thuật và mentoring sinh viên năm dưới.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="block">
+          <h3><i class="fa-solid fa-gauge-high"></i> KỸ NĂNG</h3>
+
+          <div class="item-title" style="margin:4px 0 8px">Frontend Development</div>
+          <div class="bars">
+            <div class="bar"><div class="label"><span>JavaScript / TypeScript</span><span>85%</span></div><div class="track"><div class="fill brand" style="width:85%"></div></div></div>
+            <div class="bar"><div class="label"><span>React.js / Next.js</span><span>80%</span></div><div class="track"><div class="fill" style="width:80%"></div></div></div>
+            <div class="bar"><div class="label"><span>HTML5 / CSS3</span><span>85%</span></div><div class="track"><div class="fill accent" style="width:85%"></div></div></div>
+          </div>
+
+          <div class="item-title" style="margin:16px 0 8px">Backend Development</div>
+          <div class="bars">
+            <div class="bar"><div class="label"><span>Node.js / Express</span><span>80%</span></div><div class="track"><div class="fill brand" style="width:80%"></div></div></div>
+            <div class="bar"><div class="label"><span>Database Design</span><span>75%</span></div><div class="track"><div class="fill" style="width:75%"></div></div></div>
+          </div>
+        </section>
+
+        <!-- Languages -->
+        <section class="block">
+          <h3><i class="fa-solid fa-language"></i> NGÔN NGỮ</h3>
+          <div class="bars">
+            <div class="bar"><div class="label"><span>Tiếng Việt</span><span>Native</span></div><div class="track"><div class="fill brand" style="width:100%"></div></div></div>
+            <div class="bar"><div class="label"><span>English</span><span>Working</span></div><div class="track"><div class="fill" style="width:70%"></div></div></div>
+          </div>
+        </section>
+
+        <!-- Hobbies -->
+        <section class="block">
+          <h3><i class="fa-solid fa-heart"></i> SỞ THÍCH</h3>
+          <div class="chips">
+            <span class="chip"><i class="fa-solid fa-lightbulb"></i> Học hỏi</span>
+            <span class="chip"><i class="fa-solid fa-plane"></i> Du lịch</span>
+            <span class="chip"><i class="fa-solid fa-camera"></i> Nhiếp ảnh</span>
+            <span class="chip"><i class="fa-solid fa-code-branch"></i> Open-source</span>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

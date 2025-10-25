@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blog | Nguyễn Thành Nam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--primary:#6366f1;--primary-d:#4f46e5;--dark:#0f172a;--gray:#64748b;--light:#f8fafc;--border:#e5e7eb;--grad:linear-gradient(135deg,#667eea,#764ba2)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--dark);background:var(--light);line-height:1.55}
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+    /* Navbar */
+    .navbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--border)}
+    .navbar .wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .brand{font-weight:800;font-size:1.25rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .nav-links{list-style:none;display:flex;gap:24px}
+    .nav-links a{font-weight:600;transition:.2s}
+    .nav-links a:hover{color:var(--primary)}
+    .nav-right{display:flex;gap:12px;align-items:center}
+    .btn{display:inline-block;padding:10px 20px;border-radius:999px;font-weight:600;border:2px solid var(--primary);color:var(--primary);transition:.25s}
+    .btn:hover{background:var(--primary);color:#fff}
+    .menu-toggle{display:none;gap:6px;flex-direction:column;cursor:pointer}
+    .menu-toggle span{width:26px;height:3px;background:var(--dark);border-radius:2px}
+    @media(max-width:768px){
+      .menu-toggle{display:flex}
+      .nav-links{position:fixed;top:64px;right:-100%;height:calc(100vh - 64px);width:70%;background:#fff;box-shadow:-10px 0 30px rgba(0,0,0,.06);padding:24px;flex-direction:column;transition:right .3s}
+      .nav-links.show{right:0}
+    }
+
+    /* Section */
+    .section{padding:72px 0}
+    .section h2{font-size:2rem;margin-bottom:12px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .section .lead{color:var(--gray);margin-bottom:20px}
+
+    /* TOOLBAR: search + filter button */
+    .toolbar{
+      display:grid;grid-template-columns:1fr 120px;
+      gap:12px;align-items:end;background:#fff;border:1px solid var(--border);
+      padding:14px;border-radius:14px;margin-bottom:10px
+    }
+    .toolbar label{font-size:.85rem;color:var(--gray)}
+    .toolbar input[type="search"]{
+      width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;outline:none
+    }
+    .filter-toggle{
+      display:inline-flex;align-items:center;justify-content:center;
+      gap:8px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;
+      background:#fff;cursor:pointer;font-weight:600
+    }
+    .filter-toggle.active{border-color:var(--primary);box-shadow:0 0 0 3px rgba(99,102,241,.12)}
+    .chev{transition:.2s transform}
+    .filter-toggle.active .chev{transform:rotate(180deg)}
+
+    /* COLLAPSIBLE FILTER PANEL: Category + Date + Sort + PerPage */
+    .filters-panel{
+      display:none; /* collapsed by default */
+      grid-template-columns:180px 170px 170px 160px 140px;
+      gap:12px;align-items:end;background:#fff;border:1px solid var(--border);
+      padding:14px;border-radius:14px;margin-bottom:22px
+    }
+    .filters-panel.open{display:grid;animation:drop .18s ease-out}
+    @keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+    .filters-panel label{font-size:.85rem;color:var(--gray)}
+    .filters-panel input[type="date"], .filters-panel select{
+      width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;outline:none
+    }
+    @media (max-width:980px){
+      .toolbar{grid-template-columns:1fr 1fr;gap:10px}
+      .filters-panel{grid-template-columns:1fr 1fr;gap:10px}
+    }
+
+    /* Cards */
+    .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+    .post{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+    .post:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(99,102,241,.12)}
+    .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#e5e7eb}
+    .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+    .post:hover .thumb img{transform:scale(1.06)}
+    .badge{position:absolute;left:12px;top:12px;padding:6px 10px;border-radius:999px;background:#eef2ff;color:#4338ca;font-size:.8rem;font-weight:700;border:1px solid #c7d2fe}
+    .body{padding:16px 16px 18px}
+    .post h3{font-size:1.1rem;line-height:1.35;margin-bottom:6px}
+    .post h3 a{background-image:linear-gradient(to right,var(--primary),var(--primary));background-size:0% 2px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .25s,color .2s}
+    .post h3 a:hover{color:var(--primary);background-size:100% 2px}
+    .meta{color:var(--gray);font-size:.9rem;margin-bottom:8px}
+    .excerpt{color:#374151;margin-bottom:10px}
+    .readmore{color:var(--primary);font-weight:700}
+
+    /* Pagination */
+    .pager{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;align-items:center;margin-top:28px}
+    .pages{display:flex;gap:6px;align-items:center}
+    .pagebtn{padding:10px 14px;border:1px solid var(--border);background:#fff;border-radius:10px;cursor:pointer}
+    .pagebtn[disabled]{opacity:.45;cursor:not-allowed}
+    .pageno{padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:#fff;cursor:pointer}
+    .pageno.active{background:var(--primary);border-color:var(--primary);color:#fff}
+    .ellipsis{padding:0 6px;color:#64748b}
+    .goto{display:flex;gap:8px;align-items:center;margin-left:10px}
+    .goto input{width:90px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:#fff;outline:none}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* Footer */
+    .footer{background:#0f172a;color:#cbd5e1;margin-top:40px}
+    .footer .wrap{padding:28px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+    .footer a{color:#a5b4fc}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="container wrap">
+      <a class="brand" href="index.html">ThanhNam Nguyen</a>
+      <ul class="nav-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+      <div class="nav-right">
+        <a class="btn" href="index.html#contact">Contact</a>
+        <div class="menu-toggle"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="section">
+    <div class="container">
+      <h2>Tất cả bài viết</h2>
+      <p class="lead">Tìm kiếm, lọc theo chuyên mục & thời gian. Phân trang tự động.</p>
+
+      <!-- TOOLBAR: Search + Filter Button -->
+      <div class="toolbar" aria-label="Thanh công cụ bài viết">
+        <div>
+          <label for="q">Tìm kiếm</label>
+          <input type="search" id="q" placeholder="Tiêu đề, mô tả, tag...">
+        </div>
+        <div>
+          <label class="sr-only" for="filterToggle">Mở bộ lọc</label>
+          <button id="filterToggle" class="filter-toggle" aria-expanded="false" aria-controls="filtersPanel">
+            Lọc <span class="chev">▾</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- COLLAPSIBLE FILTER PANEL -->
+      <div id="filtersPanel" class="filters-panel" role="region" aria-label="Bộ lọc nâng cao">
+        <div>
+          <label for="cat">Chuyên mục</label>
+          <select id="cat">
+            <option value="all">Tất cả</option>
+            <option value="Java">Java</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="Backend">Backend</option>
+            <option value="HTTP">HTTP</option>
+            <option value="Networking">Networking</option>
+            <option value="Runtime">Runtime</option>
+            <option value="UI">UI</option>
+            <option value="Data">Data</option>
+            <option value="Theory">Theory</option>
+          </select>
+        </div>
+        <div>
+          <label for="from">Từ ngày</label>
+          <input type="date" id="from">
+        </div>
+        <div>
+          <label for="to">Đến ngày</label>
+          <input type="date" id="to">
+        </div>
+        <div>
+          <label for="sort">Sắp xếp</label>
+          <select id="sort">
+            <option value="new">Mới → cũ</option>
+            <option value="old">Cũ → mới</option>
+          </select>
+        </div>
+        <div>
+          <label for="per">Bài/trang</label>
+          <select id="per">
+            <option>6</option>
+            <option selected>9</option>
+            <option>12</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- === POST LIST (đã LOẠI các bài: hello-networking, http-status-guide, udp-basics) === -->
+      <div class="posts" id="posts">
+        <!-- 9 bài Java vs JavaScript -->
+        <article class="post" data-date="2025-10-25" data-cat="JavaScript Comparison">
+          <a class="thumb" href="posts/java-vs-javascript.html"><img loading="lazy" src="https://images.unsplash.com/photo-1526378722484-bd91ca387e72?auto=format&fit=crop&w=1600&q=80" alt=""><span class="badge">JavaScript</span></a>
+          <div class="body"><h3><a href="posts/java-vs-javascript.html">Java vs JavaScript: Giống và khác nhau</a></h3><div class="meta">2025-10-25 • 12 phút đọc</div><p class="excerpt">Khác biệt nền tảng, runtime, cú pháp và ứng dụng.</p><a class="readmore" href="posts/java-vs-javascript.html">Xem →</a></div>
+        </article>
+        <article class="post" data-date="2025-10-25" data-cat="JavaScript Language">
+          <a class="thumb" href="posts/java-oop-vs-js-prototype.html"><img loading="lazy" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80" alt=""><span class="badge">JavaScript</span></a>
+          <div class="body"><h3><a href="posts/java-oop-vs-js-prototype.html">OOP trong Java vs Prototype trong JavaScript</a></h3><div class="meta">2025-10-25 • 11 phút đọc</div><p class="excerpt">Class, interface, prototype chain — hai triết lý kế thừa.</p><a class="readmore" href="posts/java-oop-vs-js-prototype.html">Xem →</a></div>
+        </article>
+        <article class="post" data-date="2025-10-25" data-cat="JavaScript Concurrency">
+          <a class="thumb" href="posts/java-thread-vs-js-async.html"><img loading="lazy" src="https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?auto=format&fit=crop&w=1600&q=80" alt=""><span class="badge">JavaScript</span></a>
+          <div class="body"><h3><a href="posts/java-thread-vs-js-async.html">Thread trong Java vs Async trong JavaScript</a></h3><div class="meta">2025-10-25 • 12 phút đọc</div><p class="excerpt">Đa luồng vs event loop, async/await.</p><a class="readmore" href="posts/java-thread-vs-js-async.html">Xem →</a></div>
+        </article>
+        <article class="post" data-date="2025-10-25" data-cat="Data Java">
+          <a class="thumb" href="posts/java-collections-vs-js-array.html"><img loading="lazy" src="https://images.unsplash.com/photo-1551033406-611cf9a28f67?auto=format&fit=crop&w=1600&q=80" alt=""><span class="badge">Data</span></a>
+          <div class="body"><h3><a href="posts/java-collections-vs-js-array.html">Collections trong Java vs Mảng trong JavaScript</a></h3><div class="meta">2025-10-25 • 10 phút đọc</div><p class="excerpt">Generics/Streams vs Array methods linh hoạt.</p><a class="readmore" href="posts/java-collections-vs-js-array.html">Xem →</a></div>
+        </article>
+        <article class="post" data-date="2025-10-25" data-cat="Backend JavaScript">
+          <a class="thumb" href="posts/java-spring-vs-js-node.html"><img loading="lazy" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80" alt=""><span class="badge">Backend</span></a>
+          <div class="body"><h3><a href="posts/java-spring-vs-js-node.html">Spring Boot vs Node.js Express</a></h3><div class="meta">2025-10-25 • 13 phút đọc</div><p class="excerpt">Triết lý framework, hệ sinh thái, deploy & scaling.</p><a class="readmore" href="posts/java-spring-vs-js-node.html">Xem →</a></div>
+        </article>
+        <article class="post" data-date="2025-10-25" data-cat="Runtime">
+          <a class="thumb" href="posts/java-jvm-vs-js-engine.html"><img loading="lazy" src="https://images.unsplash.com/photo-1516245834210-c4c142787335?auto=format&fit=crop&w=1600&q=80" alt=""><span class="badge">Runtime</span></a>
+          <div class="body"><h3><a href="posts/java-jvm-vs-js-engine.html">JVM vs JavaScript Engine</a></h3><div class="meta">2025-10-25 • 11 phút đọc</div><p class="excerpt">JIT, GC, inline cache — runtime tối ưu hiệu năng.</p><a class="readmore" href="posts/java-jvm-vs-js-engine.html">Xem →</a></div>
+        </article>
+        <article class="post" data-date="2025-10-25" data-cat="Theory">
+          <a class="thumb" href="posts/java-compile-vs-js-interpret.html"><img loading="lazy" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80" alt=""><span class="badge">Theory</span></a>
+          <div class="body"><h3><a href="posts/java-compile-vs-js-interpret.html">Compile vs Interpret: Hai cách chạy code</a></h3><div class="meta">2025-10-25 • 9 phút đọc</div><p class="excerpt">Biên dịch, thông dịch, JIT & tác động hiệu năng.</p><a class="readmore" href="posts/java-compile-vs-js-interpret.html">Xem →</a></div>
+        </article>
+        <article class="post" data-date="2025-10-25" data-cat="UI JavaScript">
+          <a class="thumb" href="posts/java-dom-vs-js-dom.html"><img loading="lazy" src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1600&q=80" alt=""><span class="badge">UI</span></a>
+          <div class="body"><h3><a href="posts/java-dom-vs-js-dom.html">JavaFX UI vs DOM Manipulation</a></h3><div class="meta">2025-10-25 • 12 phút đọc</div><p class="excerpt">Desktop native vs DOM APIs trên trình duyệt.</p><a class="readmore" href="posts/java-dom-vs-js-dom.html">Xem →</a></div>
+        </article>
+        <article class="post" data-date="2025-10-25" data-cat="Data JavaScript">
+          <a class="thumb" href="posts/java-json-vs-js-json.html"><img loading="lazy" src="https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&fit=crop&w=1600&q=80" alt=""><span class="badge">Data</span></a>
+          <div class="body"><h3><a href="posts/java-json-vs-js-json.html">Làm việc với JSON trong Java & JS</a></h3><div class="meta">2025-10-25 • 10 phút đọc</div><p class="excerpt">Jackson/Gson vs JSON.parse & stringify.</p><a class="readmore" href="posts/java-json-vs-js-json.html">Xem →</a></div>
+        </article>
+
+        <!-- 9 bài Java (bai1..bai9) -->
+        <article class="post" data-date="2025-09-30" data-cat="Java">
+          <a class="thumb" href="posts/java-bai1.html"><img loading="lazy" src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=1600&q=80" alt=""><span class="badge">Java</span></a>
+          <div class="body"><h3><a href="posts/java-bai1.html">Java – Bài 1: Khởi động & cài đặt</a></h3><div class="meta">2025-09-30 • 7 phút đọc</div><p class="excerpt">Thiết lập JDK, trình biên dịch, chạy chương trình đầu tiên.</p><a class="readmore" href="posts/java-bai1.html">Xem →</a></div>
+        </article>
+        <article class="post" data-date="2025-09-30" data-cat="Java">
+          <a class="thumb" href="posts/java-bai2.html"><img loading="lazy" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80" alt=""><span class="badge">Java</span></a>
+          <div class="body"><h3><a href="posts/java-bai2.html">Java – Bài 2: Kiểu dữ liệu & toán tử</a></h3><div class="meta">2025-09-30 • 8 phút đọc</div><p class="excerpt">Primitive, wrapper, ép kiểu và các toán tử cơ bản.</p><a class="readmore" href="posts/java-bai2.html">Xem →</a></div>
+        </article>
+        <article class="post" data-date="2025-09-29" data-cat="Java">
+          <a class="thumb" href="posts/java-bai3.html"><img loading="lazy" src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1600&q=80" alt=""><span class="badge">Java</span></a>
+          <div class="body"><h3><a href="posts/java-bai3.html">Java – Bài 3: Câu lệnh điều kiện</a></h3><div class="meta">2025-09-29 • 6 phút đọc</div><p class="excerpt">if/else, switch và các lưu ý tránh bug logic.</p><a class="readmore" href="posts/java-bai3.html">Xem →</a></div>
+        </article>
+        <article class="post" data-date="2025-09-29" data-cat="Java">
+          <a class="thumb" href="posts/java-bai4.html"><img loading="lazy" src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1600&q=80" alt=""><span class="badge">Java</span></a>
+          <div class="body"><h3><a href="posts/java-bai4.html">Java – Bài 4: Vòng lặp</a></h3><div class="meta">2025-09-29 • 7 phút đọc</div><p class="excerpt">for/while/do…while, break/continue và bài tập nhỏ.</p><a class="readmore" href="posts/java-bai4.html">Xem →</a></div>
+        </article>
+        <article class="post" data-date="2025-09-28" data-cat="Java">
+          <a class="thumb" href="posts/java-bai5.html"><img loading="lazy" src="https://images.unsplash.com/photo-1551033406-611cf9a28f67?auto=format&fit=crop&w=1600&q=80" alt=""><span class="badge">Java</span></a>
+          <div class="body"><h3><a href="posts/java-bai5.html">Java – Bài 5: Mảng & List</a></h3><div class="meta">2025-09-28 • 8 phút đọc</div><p class="excerpt">Array, ArrayList, duyệt & thao tác dữ liệu hiệu quả.</p><a class="readmore" href="posts/java-bai5.html">Xem →</a></div>
+        </article>
+        <article class="post" data-date="2025-09-28" data-cat="Java">
+          <a class="thumb" href="posts/java-bai6.html"><img loading="lazy" src="https://images.unsplash.com/photo-1516245834210-c4c142787335?auto=format&fit=crop&w=1600&q=80" alt=""><span class="badge">Java</span></a>
+          <div class="body"><h3><a href="posts/java-bai6.html">Java – Bài 6: Hàm & phạm vi</a></h3><div class="meta">2025-09-28 • 8 phút đọc</div><p class="excerpt">Tham trị/Tham chiếu, overload, scope & lifetime.</p><a class="readmore" href="posts/java-bai6.html">Xem →</a></div>
+        </article>
+        <article class="post" data-date="2025-09-27" data-cat="Java">
+          <a class="thumb" href="posts/java-bai7.html"><img loading="lazy" src="https://images.unsplash.com/photo-1537432376769-00a2912f9f38?auto=format&fit=crop&w=1600&q=80" alt=""><span class="badge">Java</span></a>
+          <div class="body"><h3><a href="posts/java-bai7.html">Java – Bài 7: Lập trình hướng đối tượng</a></h3><div class="meta">2025-09-27 • 10 phút đọc</div><p class="excerpt">Class, object, kế thừa, đóng gói, đa hình trong Java.</p><a class="readmore" href="posts/java-bai7.html">Xem →</a></div>
+        </article>
+        <article class="post" data-date="2025-09-27" data-cat="Java">
+          <a class="thumb" href="posts/java-bai8.html"><img loading="lazy" src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=1600&q=80" alt=""><span class="badge">Java</span></a>
+          <div class="body"><h3><a href="posts/java-bai8.html">Java – Bài 8: Xử lý ngoại lệ</a></h3><div class="meta">2025-09-27 • 7 phút đọc</div><p class="excerpt">try/catch/finally, throws/throw & best practices.</p><a class="readmore" href="posts/java-bai8.html">Xem →</a></div>
+        </article>
+        <article class="post" data-date="2025-09-26" data-cat="Java">
+          <a class="thumb" href="posts/java-bai9.html"><img loading="lazy" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80" alt=""><span class="badge">Java</span></a>
+          <div class="body"><h3><a href="posts/java-bai9.html">Java – Bài 9: Làm việc với File & I/O</a></h3><div class="meta">2025-09-26 • 9 phút đọc</div><p class="excerpt">Streams, NIO, đọc/ghi file và xử lý charset.</p><a class="readmore" href="posts/java-bai9.html">Xem →</a></div>
+        </article>
+      </div>
+
+      <!-- PAGINATION -->
+      <div class="pager" id="pager">
+        <button class="pagebtn" id="prev">« Trước</button>
+        <div id="pages" class="pages"></div>
+        <button class="pagebtn" id="next">Tiếp »</button>
+        <form id="goto" class="goto" onsubmit="return false;">
+          <label for="gotoInput" class="sr-only">Đến trang</label>
+          <input id="gotoInput" type="number" min="1" step="1" placeholder="Đến trang">
+          <button class="pagebtn" id="gotoBtn">Go</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container wrap">
+      <div>© 2025 Nguyễn Thành Nam</div>
+      <div><a href="index.html">Back to Home</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Mobile menu =====
+    const toggle=document.querySelector('.menu-toggle');
+    const nav=document.querySelector('.nav-links');
+    if(toggle){toggle.addEventListener('click',()=>nav.classList.toggle('show'))}
+    document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('show')));
+
+    // ===== Toggle bộ lọc (panel) =====
+    const filterBtn = document.getElementById('filterToggle');
+    const panel = document.getElementById('filtersPanel');
+    function setFilterOpen(open){
+      panel.classList.toggle('open', open);
+      filterBtn.classList.toggle('active', open);
+      filterBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    filterBtn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      setFilterOpen(!panel.classList.contains('open'));
+    });
+    document.addEventListener('click', (e)=>{
+      if(!panel.contains(e.target) && !filterBtn.contains(e.target)) setFilterOpen(false);
+    });
+
+    // ===== Fallback ảnh nếu lỗi =====
+    const FALLBACK_IMG='https://images.unsplash.com/photo-1529101091764-c3526daf38fe?auto=format&fit=crop&w=1600&q=80';
+    document.querySelectorAll('.thumb img').forEach(img=>{
+      img.addEventListener('error',()=>{ img.onerror=null; img.src=FALLBACK_IMG; });
+    });
+
+    // ===== Blog: search + filter + sort + pagination (ellipsis window + goto) =====
+    const $ = (s,r=document)=>r.querySelector(s);
+    const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+
+    const postsWrap = $('#posts');
+    const q = $('#q'), cat = $('#cat'), from = $('#from'), to = $('#to'),
+          sortSel = $('#sort'), perSel = $('#per');
+    const prevBtn = $('#prev'), nextBtn = $('#next'), pagesBox = $('#pages');
+
+    const allItems = $$('.post', postsWrap).map(el=>{
+      const title   = el.querySelector('h3')?.textContent.trim() || '';
+      const excerpt = el.querySelector('.excerpt')?.textContent.trim() || '';
+      const dtAttr  = el.getAttribute('data-date');
+      const metaTxt = el.querySelector('.meta')?.textContent || '';
+      const dtMeta  = (metaTxt.match(/(\d{4}-\d{2}-\d{2})/)||[])[1];
+      const date    = new Date(dtAttr || dtMeta || Date.now());
+      const cats    = (el.getAttribute('data-cat')||'')
+                        .split(/\s+/).filter(Boolean)
+                        .concat($$('.badge', el).map(b=>b.textContent.trim()));
+      return {el, title, excerpt, date, cats};
+    });
+
+    function readParams(){
+      const p=new URLSearchParams(location.search);
+      return {
+        q: p.get('q')||'',
+        cat: p.get('cat')||'all',
+        from: p.get('from')||'',
+        to: p.get('to')||'',
+        sort: p.get('sort')||'new',
+        per: parseInt(p.get('per')|| (perSel ? perSel.value : 9),10),
+        page: parseInt(p.get('page')||1,10)
+      };
+    }
+    function writeParams(state){
+      const p=new URLSearchParams();
+      if(state.q)   p.set('q',state.q);
+      if(state.cat && state.cat!=='all') p.set('cat',state.cat);
+      if(state.from) p.set('from',state.from);
+      if(state.to)   p.set('to',state.to);
+      if(state.sort && state.sort!=='new') p.set('sort',state.sort);
+      if(state.per && state.per!==9) p.set('per',state.per);
+      if(state.page && state.page!==1) p.set('page',state.page);
+      const url=location.pathname+(p.toString()?`?${p.toString()}`:'');
+      history.pushState(state,'',url);
+    }
+
+    let state = readParams();
+    if(q) q.value = state.q;
+    if(cat) cat.value = state.cat;
+    if(from) from.value = state.from;
+    if(to) to.value = state.to;
+    if(sortSel) sortSel.value = state.sort;
+    if(perSel) perSel.value = String(state.per||9);
+
+    function applyFilters(){
+      const qval=(q?.value||'').toLowerCase();
+      const catVal = cat?.value || 'all';
+      const fromDate = from?.value ? new Date(from.value) : null;
+      const toDate   = to?.value   ? new Date(to.value+'T23:59:59') : null;
+
+      let filtered = allItems.filter(it=>{
+        const okText = !qval || it.title.toLowerCase().includes(qval) || it.excerpt.toLowerCase().includes(qval);
+        const okCat  = (catVal==='all') || it.cats.some(c=>c.toLowerCase()===catVal.toLowerCase());
+        const okFrom = !fromDate || it.date >= fromDate;
+        const okTo   = !toDate   || it.date <= toDate;
+        return okText && okCat && okFrom && okTo;
+      });
+
+      const dir = (sortSel?.value)||'new';
+      filtered.sort((a,b)=> dir==='new' ? (b.date - a.date) : (a.date - b.date));
+      return filtered;
+    }
+
+    function buildPageWindow(total, current, windowSize=5){
+      if(total <= windowSize) return Array.from({length:total}, (_,i)=>i+1);
+      const half = Math.floor(windowSize/2);
+      let start = Math.max(1, current - half);
+      let end   = Math.min(total, start + windowSize - 1);
+      if(end - start + 1 < windowSize) start = Math.max(1, end - windowSize + 1);
+      const pages = [];
+      if(start > 1){ pages.push(1); if(start > 2) pages.push('...'); }
+      for(let i=start;i<=end;i++) pages.push(i);
+      if(end < total){ if(end < total-1) pages.push('...'); pages.push(total); }
+      return pages;
+    }
+
+    function render(scrollTop=true){
+      const filtered = applyFilters();
+      const per = parseInt(perSel?.value||state.per||9,10);
+      const totalPages = Math.max(1, Math.ceil(filtered.length/per));
+      if(state.page>totalPages) state.page=totalPages;
+      if(state.page<1) state.page=1;
+
+      allItems.forEach(i=>i.el.style.display='none');
+      const start = (state.page-1)*per;
+      filtered.slice(start, start+per).forEach(i=>i.el.style.display='flex');
+
+      // Pagination window + ellipsis
+      pagesBox.innerHTML='';
+      const windowList = buildPageWindow(totalPages, state.page, 5);
+      windowList.forEach(p=>{
+        if(p==='...'){
+          const span=document.createElement('span'); span.className='ellipsis'; span.textContent='…';
+          pagesBox.appendChild(span);
+        }else{
+          const btn=document.createElement('button');
+          btn.className='pageno'+(p===state.page?' active':'' );
+          btn.textContent=p;
+          btn.addEventListener('click',()=>{ state.page=p; syncAndRender(); });
+          pagesBox.appendChild(btn);
+        }
+      });
+
+      // Prev/Next
+      prevBtn.disabled = state.page<=1;
+      nextBtn.disabled = state.page>=totalPages;
+      prevBtn.onclick  = ()=>{ if(state.page>1){ state.page--; syncAndRender(); } };
+      nextBtn.onclick  = ()=>{ if(state.page<totalPages){ state.page++; syncAndRender(); } };
+
+      // Go to page
+      const gotoInput = document.getElementById('gotoInput');
+      const gotoBtn   = document.getElementById('gotoBtn');
+      if(gotoInput){
+        gotoInput.min = 1; gotoInput.max = totalPages;
+        gotoBtn.onclick = ()=>{
+          const n = Math.max(1, Math.min(totalPages, parseInt(gotoInput.value||state.page,10)));
+          state.page = n; syncAndRender();
+        };
+        gotoInput.addEventListener('keydown', (e)=>{
+          if(e.key==='Enter'){ e.preventDefault(); gotoBtn.click(); }
+        });
+      }
+
+      if(scrollTop){
+        const y = postsWrap.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({top:y, behavior:'smooth'});
+      }
+    }
+
+    function syncAndRender(push=true){
+      state.q = q?.value || '';
+      state.cat = cat?.value || 'all';
+      state.from = from?.value || '';
+      state.to = to?.value || '';
+      state.sort = sortSel?.value || 'new';
+      state.per = parseInt(perSel?.value||9,10);
+      if(push) writeParams(state);
+      render();
+    }
+
+    [q, cat, from, to, sortSel, perSel].forEach(el=>{
+      if(!el) return;
+      el.addEventListener('input', ()=>{ state.page=1; syncAndRender(); });
+      el.addEventListener('change', ()=>{ state.page=1; syncAndRender(); });
+    });
+
+    window.addEventListener('popstate', (e)=>{
+      state = e.state || readParams();
+      if(q) q.value = state.q||'';
+      if(cat) cat.value = state.cat||'all';
+      if(from) from.value = state.from||'';
+      if(to) to.value = state.to||'';
+      if(sortSel) sortSel.value = state.sort||'new';
+      if(perSel) perSel.value = String(state.per||9);
+      render(false);
+    });
+
+    render(false);
+  </script>
+</body>
+</html>

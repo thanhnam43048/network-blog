@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spring Boot vs Node.js Express | Nguyễn Thành Nam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--primary:#6366f1;--primary-d:#4f46e5;--dark:#0f172a;--gray:#64748b;--light:#f8fafc;--card:#fff;--border:#e5e7eb;--grad:linear-gradient(135deg,#667eea,#764ba2);--code-bg:#0b1220;--code-fg:#e5e7eb;}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--dark);background:var(--light)}
+    a{text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+    #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:1000;transition:width .15s linear}
+    .navbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--border)}
+    .navbar .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{font-weight:800;font-size:1.1rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .nav-links{list-style:none;display:flex;gap:22px}
+    .nav-links a{color:var(--dark);font-weight:600}
+    .nav-links a:hover{color:var(--primary)}
+    .btn{padding:9px 18px;border-radius:999px;border:2px solid var(--primary);color:var(--primary);font-weight:600;transition:.25s}
+    .btn:hover{background:var(--primary);color:#fff}
+    .menu-toggle{display:none;gap:6px;flex-direction:column;cursor:pointer}
+    .menu-toggle span{width:24px;height:3px;background:var(--dark);border-radius:2px}
+    @media(max-width:768px){.menu-toggle{display:flex}.nav-links{position:fixed;top:56px;right:-100%;height:calc(100vh - 56px);width:70%;background:#fff;box-shadow:-10px 0 30px rgba(0,0,0,.06);padding:24px;flex-direction:column;transition:right .3s}.nav-links.show{right:0}}
+    .article{display:grid;grid-template-columns:260px 1fr;gap:28px;padding:36px 0}
+    .breadcrumbs{grid-column:1/-1;margin-bottom:8px;font-size:.95rem}
+    .breadcrumbs a{color:var(--primary)}
+    .content{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px}
+    h1{font-size:2.2rem;line-height:1.2;margin-bottom:8px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .meta{color:var(--gray);margin-bottom:16px}
+    .content p{margin:14px 0;line-height:1.8;color:#1f2937}
+    .content strong{color:#111827}
+    .tags{margin-top:18px}
+    .tag{display:inline-block;background:#eef2ff;color:#4338ca;padding:6px 12px;border-radius:999px;font-size:.85rem;margin-right:8px}
+    .toc{position:sticky;top:84px;align-self:start;background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px;max-height:70vh;overflow:auto}
+    .toc h4{font-size:1rem;margin-bottom:10px}
+    .toc a{display:block;color:#475569;padding:6px 0;border-left:2px solid transparent;padding-left:10px}
+    .toc a.active{color:#6366f1;border-color:#6366f1}
+    .toc small{color:#64748b}
+    @media(max-width:1020px){.article{grid-template-columns:1fr}.toc{order:-1;margin-bottom:8px}}
+    pre{background:#0b1220;color:#e5e7eb;padding:16px;border-radius:12px;overflow:auto;position:relative;margin:16px 0}
+    pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.95rem;white-space:pre}
+    .copy-btn{position:absolute;top:10px;right:10px;background:#111827;color:#e5e7eb;border:1px solid #374151;border-radius:10px;padding:6px 10px;font-size:.85rem;cursor:pointer;transition:.2s}
+    .copy-btn:hover{background:#0b1020}
+    .footer{background:#0f172a;color:#cbd5e1;margin-top:40px}
+    .footer .wrap{padding:24px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    .footer a{color:#a5b4fc}
+    #toTop{position:fixed;right:16px;bottom:16px;z-index:40;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#6366f1;color:#fff;font-weight:700;box-shadow:0 10px 24px rgba(99,102,241,.35);opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s}
+    #toTop.show{opacity:1;visibility:visible;transform:translateY(0)}
+    .status-table{width:100%;border-collapse:separate;border-spacing:0;margin:14px 0;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden}
+    .status-table thead th{background:#f8fafc;text-align:left;font-weight:700;padding:12px 14px;border-bottom:1px solid #e5e7eb}
+    .status-table tbody td{padding:12px 14px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+    .status-table tbody tr:last-child td{border-bottom:none}
+  </style>
+</head>
+<body>
+  <div id="progress"></div>
+  <nav class="navbar">
+    <div class="container wrap">
+      <a class="brand" href="../index.html">Nguyễn Thành Nam</a>
+      <ul class="nav-links">
+        <li><a href="../blog.html">Blog</a></li>
+      </ul>
+      <div class="nav-right">
+        <a class="btn" href="../index.html#contact">Contact</a>
+        <div class="menu-toggle"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+  <main class="article container">
+    <aside class="toc" id="toc">
+      <h4>Mục lục</h4><small>Tự tạo từ tiêu đề</small>
+      <div id="toc-items"></div>
+    </aside>
+    <div class="content">
+      <div class="breadcrumbs"><a href="../blog.html">Blog</a> / Frameworks</div>
+      <h1 id="title">Spring Boot vs Node.js Express</h1>
+      <div class="meta">13 phút đọc • Backend</div>
+
+<p>Hai hệ sinh thái backend phổ biến. Spring Boot mang tính enterprise, nhiều starter; Express nhỏ gọn, cực linh hoạt.</p>
+<h2>Spring Boot: REST Controller</h2>
+<pre><code>// Java (Spring)
+@RestController
+class PostController {
+  @GetMapping("/posts")
+  List<Post> list(){ return service.all(); }
+}
+</code></pre>
+<h2>Express: Route</h2>
+<pre><code>// Node.js (Express)
+import express from 'express'; const app = express();
+app.get('/posts', (req,res)=> res.json([{id:1}]));
+app.listen(3000);
+</code></pre>
+<h2>Triển khai</h2>
+<p>Spring: JVM + JAR/WAR; Node: single runtime, deploy đơn giản container. Chọn theo đội ngũ và yêu cầu phi chức năng.</p>
+
+      <div class="tags"><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">Backend</span></div>
+      <p style="margin-top:18px"><a href="../blog.html">← Quay lại Blog</a></p>
+    </div>
+  </main>
+  <a href="#title" id="toTop" aria-label="Back to top">↑</a>
+  <footer class="footer">
+    <div class="container wrap">
+      <div>© 2025 Nguyễn Thành Nam</div>
+      <div><a href="../index.html">Home</a></div>
+    </div>
+  </footer>
+  <script>
+    const toggle=document.querySelector('.menu-toggle');
+    const nav=document.querySelector('.nav-links');
+    if(toggle){toggle.addEventListener('click',()=>nav.classList.toggle('show'));}
+    document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('show')));
+    const progress=document.getElementById('progress');
+    const toTop=document.getElementById('toTop');
+    const onScroll=()=>{
+      const y=window.scrollY, h=document.body.scrollHeight - window.innerHeight;
+      progress.style.width=(Math.min(100, Math.max(0, (y/h)*100))) + '%';
+      if(y>400){toTop.classList.add('show')}else{toTop.classList.remove('show')}
+    };
+    window.addEventListener('scroll', onScroll); onScroll();
+    const toc=document.getElementById('toc-items');
+    const heads=[...document.querySelectorAll('.content h2, .content h3')];
+    heads.forEach(h=>{
+      if(!h.id){h.id=h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/gi,'-');}
+      const a=document.createElement('a'); a.href='#'+h.id; a.textContent=(h.tagName==='H3'?'— ':'')+h.textContent; toc.appendChild(a);
+    });
+    const links=[...toc.querySelectorAll('a')];
+    const io=new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{const id=e.target.id; const l=links.find(a=>a.getAttribute('href')==='#'+id); if(l){e.isIntersecting?l.classList.add('active'):l.classList.remove('active');}});
+    },{rootMargin:'0px 0px -70% 0px', threshold:0});
+    heads.forEach(h=>io.observe(h));
+    document.querySelectorAll('pre').forEach(pre=>{
+      if(!pre.querySelector('[data-copy]')){
+        const b=document.createElement('button'); b.className='copy-btn'; b.textContent='Copy'; b.setAttribute('data-copy',''); pre.prepend(b);
+      }
+    });
+    document.addEventListener('click', e=>{
+      const btn=e.target.closest('[data-copy]'); if(!btn)return;
+      const code=btn.parentElement.querySelector('code').innerText;
+      navigator.clipboard.writeText(code).then(()=>{const o=btn.textContent; btn.textContent='Copied!'; setTimeout(()=>btn.textContent=o,1200);});
+    });
+  </script>
+</body>
+</html>

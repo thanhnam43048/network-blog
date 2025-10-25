@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Java Bài 3 - Mảng (Arrays) | My New Hugo Site | Nguyễn Thành Nam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--primary:#6366f1;--border:#e5e7eb;--grad:linear-gradient(135deg,#667eea,#764ba2);--dark:#0f172a;--gray:#64748b;--light:#f8fafc}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--dark);background:var(--light)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    .navbar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--border);z-index:10}
+    .navbar .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .nav-links{list-style:none;display:flex;gap:20px}
+    .btn{padding:8px 14px;border-radius:999px;border:2px solid var(--primary);color:#6366f1;font-weight:600}
+    .btn:hover{background:#6366f1;color:#fff}
+    main.article{padding:28px 0;display:grid;grid-template-columns:1fr;gap:24px}
+    .content{background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px}
+    h1{font-size:2rem;margin:6px 0 8px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .meta{color:var(--gray);margin-bottom:6px}
+    .footer{background:#0f172a;color:#cbd5e1;margin-top:36px}
+    .footer .wrap{padding:22px 0;display:flex;justify-content:space-between}
+    /* Markdown content */
+    .markdown h1,.markdown h2,.markdown h3,.markdown h4{margin:18px 0 8px}
+    .markdown p{margin:10px 0;line-height:1.75;color:#1f2937}
+    .markdown code{background:#0b1220;color:#e5e7eb;padding:2px 6px;border-radius:6px}
+    .markdown pre{background:#0b1220;color:#e5e7eb;padding:14px;border-radius:12px;overflow:auto;margin:12px 0}
+    .markdown pre code{background:transparent;padding:0}
+    .markdown ul,.markdown ol{margin:10px 0 10px 22px}
+    .breadcrumbs a{color:#6366f1}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container wrap">
+      <a class="brand" href="../index.html">Nguyễn Thành Nam</a>
+      <ul class="nav-links">
+        <li><a href="../blog.html">Blog</a></li>
+      </ul>
+      <a class="btn" href="../index.html#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main class="article container">
+    <div class="content">
+      <div class="breadcrumbs"><a href="../blog.html">Blog</a> / Java Bài 3 - Mảng (Arrays)</div>
+      <h1>Java Bài 3 - Mảng (Arrays) | My New Hugo Site</h1>
+      <div class="meta">2025-10-05 • Java</div>
+      <article id="md" class="markdown"></article>
+      <p style="margin-top:16px"><a class="btn" href="../blog.html">← Quay lại Blog</a></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container wrap">
+      <div>© 2025 Nguyễn Thành Nam</div>
+      <div><a href="../index.html" style="color:#a5b4fc">Home</a></div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script>
+    const MD = `---
+title: "Java Bài 3 - Mảng (Arrays) | My New Hugo Site"
+date: 2025-10-05
+draft: false
+categories: ["Java"]
+tags: ["java", "arrays", "data-structures"]
+description: "Học cách sử dụng mảng trong Java - cấu trúc dữ liệu cơ bản"
+---
+
+# Java Bài 3 - Mảng (Arrays)
+
+Mảng (Array) là cấu trúc dữ liệu lưu trữ nhiều giá trị cùng kiểu trong một biến duy nhất.
+
+## 1. Khai báo và khởi tạo mảng
+
+### Cách 1: Khai báo rồi khởi tạo
+\`\`\`java
+public class ArrayBasic {
+    public static void main(String[] args) {
+        // Khai báo mảng
+        int[] numbers;
+        
+        // Khởi tạo với kích thước
+        numbers = new int[5];
+        
+        // Gán giá trị
+        numbers[0] = 10;
+        numbers[1] = 20;
+        numbers[2] = 30;
+        numbers[3] = 40;
+        numbers[4] = 50;
+        
+        System.out.println("Phần tử đầu tiên: " + numbers[0]);
+    }
+}
+\`\`\`
+
+### Cách 2: Khai báo và khởi tạo cùng lúc
+\`\`\`java
+public class ArrayInit {
+    public static void main(String[] args) {
+        // Khởi tạo với giá trị
+        int[] scores = {85, 90, 78, 92, 88};
+        
+        // Hoặc
+        String[] names = new String[]{"An", "Bình", "Chi"};
+        
+        System.out.println("Số phần tử: " + scores.length);
+    }
+}
+\`\`\`
+
+## 2. Truy cập và thay đổi phần tử
+
+\`\`\`java
+public class ArrayAccess {
+    public static void main(String[] args) {
+        int[] numbers = {10, 20, 30, 40, 50};
+        
+        // Truy cập phần tử
+        System.out.println("Phần tử thứ 3: " + numbers[2]); // 30
+        
+        // Thay đổi giá trị
+        numbers[2] = 100;
+        System.out.println("Sau khi thay đổi: " + numbers[2]); // 100
+        
+        // Độ dài mảng
+        System.out.println("Độ dài: " + numbers.length);
+    }
+}
+\`\`\`
+
+## 3. Duyệt mảng
+
+### Dùng vòng lặp for thường
+\`\`\`java
+public class ArrayLoop {
+    public static void main(String[] args) {
+        int[] numbers = {5, 10, 15, 20, 25};
+        
+        System.out.println("Các phần tử trong mảng:");
+        for (int i = 0; i < numbers.length; i++) {
+            System.out.println("numbers[" + i + "] = " + numbers[i]);
+        }
+    }
+}
+\`\`\`
+
+### Dùng for-each loop
+\`\`\`java
+public class ArrayForEach {
+    public static void main(String[] args) {
+        String[] fruits = {"Táo", "Cam", "Chuối", "Xoài"};
+        
+        System.out.println("Danh sách trái cây:");
+        for (String fruit : fruits) {
+            System.out.println("- " + fruit);
+        }
+    }
+}
+\`\`\`
+
+## 4. Các thao tác với mảng
+
+### Tìm giá trị lớn nhất/nhỏ nhất
+\`\`\`java
+public class FindMinMax {
+    public static void main(String[] args) {
+        int[] numbers = {45, 23, 67, 12, 89, 34};
+        
+        int max = numbers[0];
+        int min = numbers[0];
+        
+        for (int num : numbers) {
+            if (num > max) max = num;
+            if (num < min) min = num;
+        }
+        
+        System.out.println("Giá trị lớn nhất: " + max);
+        System.out.println("Giá trị nhỏ nhất: " + min);
+    }
+}
+\`\`\`
+
+### Tính tổng và trung bình
+\`\`\`java
+public class ArraySum {
+    public static void main(String[] args) {
+        double[] scores = {8.5, 9.0, 7.5, 8.0, 9.5};
+        
+        double sum = 0;
+        for (double score : scores) {
+            sum += score;
+        }
+        
+        double average = sum / scores.length;
+        
+        System.out.println("Tổng điểm: " + sum);
+        System.out.printf("Điểm trung bình: %.2f\\n", average);
+    }
+}
+\`\`\`
+
+### Tìm kiếm phần tử
+\`\`\`java
+public class ArraySearch {
+    public static void main(String[] args) {
+        int[] numbers = {10, 25, 30, 45, 50};
+        int target = 30;
+        boolean found = false;
+        int position = -1;
+        
+        for (int i = 0; i < numbers.length; i++) {
+            if (numbers[i] == target) {
+                found = true;
+                position = i;
+                break;
+            }
+        }
+        
+        if (found) {
+            System.out.println("Tìm thấy " + target + " tại vị trí " + position);
+        } else {
+            System.out.println("Không tìm thấy " + target);
+        }
+    }
+}
+\`\`\`
+
+### Đếm phần tử thỏa điều kiện
+\`\`\`java
+public class CountElements {
+    public static void main(String[] args) {
+        int[] numbers = {12, 25, 33, 48, 51, 60, 75};
+        int count = 0;
+        
+        // Đếm số chẵn
+        for (int num : numbers) {
+            if (num % 2 == 0) {
+                count++;
+            }
+        }
+        
+        System.out.println("Số lượng số chẵn: " + count);
+    }
+}
+\`\`\`
+
+## 5. Sắp xếp mảng
+
+### Sắp xếp tăng dần (Bubble Sort)
+\`\`\`java
+public class BubbleSort {
+    public static void main(String[] args) {
+        int[] numbers = {64, 34, 25, 12, 22, 11, 90};
+        
+        System.out.println("Mảng trước khi sắp xếp:");
+        printArray(numbers);
+        
+        // Bubble Sort
+        for (int i = 0; i < numbers.length - 1; i++) {
+            for (int j = 0; j < numbers.length - i - 1; j++) {
+                if (numbers[j] > numbers[j + 1]) {
+                    // Hoán đổi
+                    int temp = numbers[j];
+                    numbers[j] = numbers[j + 1];
+                    numbers[j + 1] = temp;
+                }
+            }
+        }
+        
+        System.out.println("\\nMảng sau khi sắp xếp:");
+        printArray(numbers);
+    }
+    
+    static void printArray(int[] arr) {
+        for (int num : arr) {
+            System.out.print(num + " ");
+        }
+        System.out.println();
+    }
+}
+\`\`\`
+
+### Sử dụng Arrays.sort()
+\`\`\`java
+import java.util.Arrays;
+
+public class ArraysSort {
+    public static void main(String[] args) {
+        int[] numbers = {64, 34, 25, 12, 22, 11, 90};
+        
+        System.out.println("Trước: " + Arrays.toString(numbers));
+        
+        Arrays.sort(numbers);
+        
+        System.out.println("Sau: " + Arrays.toString(numbers));
+    }
+}
+\`\`\`
+
+## 6. Mảng nhiều chiều
+
+### Mảng 2 chiều (Ma trận)
+\`\`\`java
+public class TwoDimensionalArray {
+    public static void main(String[] args) {
+        // Khai báo ma trận 3x3
+        int[][] matrix = {
+            {1, 2, 3},
+            {4, 5, 6},
+            {7, 8, 9}
+        };
+        
+        System.out.println("Ma trận:");
+        for (int i = 0; i < matrix.length; i++) {
+            for (int j = 0; j < matrix[i].length; j++) {
+                System.out.print(matrix[i][j] + " ");
+            }
+            System.out.println();
+        }
+        
+        // Tính tổng các phần tử
+        int sum = 0;
+        for (int[] row : matrix) {
+            for (int value : row) {
+                sum += value;
+            }
+        }
+        System.out.println("Tổng các phần tử: " + sum);
+    }
+}
+\`\`\`
+
+## 7. Class Arrays - Các phương thức hữu ích
+
+\`\`\`java
+import java.util.Arrays;
+
+public class ArraysUtility {
+    public static void main(String[] args) {
+        int[] numbers = {5, 2, 8, 1, 9};
+        
+        // In mảng
+        System.out.println("Mảng: " + Arrays.toString(numbers));
+        
+        // Sắp xếp
+        Arrays.sort(numbers);
+        System.out.println("Sau sắp xếp: " + Arrays.toString(numbers));
+        
+        // Tìm kiếm nhị phân (mảng phải đã sắp xếp)
+        int index = Arrays.binarySearch(numbers, 8);
+        System.out.println("Vị trí của 8: " + index);
+        
+        // So sánh hai mảng
+        int[] numbers2 = {1, 2, 5, 8, 9};
+        boolean isEqual = Arrays.equals(numbers, numbers2);
+        System.out.println("Hai mảng bằng nhau: " + isEqual);
+        
+        // Điền giá trị
+        int[] arr = new int[5];
+        Arrays.fill(arr, 100);
+        System.out.println("Mảng sau fill: " + Arrays.toString(arr));
+        
+        // Sao chép mảng
+        int[] copy = Arrays.copyOf(numbers, numbers.length);
+        System.out.println("Mảng copy: " + Arrays.toString(copy));
+    }
+}
+\`\`\`
+
+## 8. Bài tập thực hành
+
+### Bài 1: Nhập và xuất mảng
+\`\`\`java
+import java.util.Scanner;
+
+public class InputArray {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        System.out.print("Nhập số phần tử: ");
+        int n = sc.nextInt();
+        
+        int[] arr = new int[n];
+        
+        System.out.println("Nhập các phần tử:");
+        for (int i = 0; i < n; i++) {
+            System.out.print("arr[" + i + "] = ");
+            arr[i] = sc.nextInt();
+        }
+        
+        System.out.println("\\nMảng vừa nhập:");
+        for (int i = 0; i < arr.length; i++) {
+            System.out.print(arr[i] + " ");
+        }
+        
+        sc.close();
+    }
+}
+\`\`\`
+
+### Bài 2: Đảo ngược mảng
+\`\`\`java
+public class ReverseArray {
+    public static void main(String[] args) {
+        int[] numbers = {1, 2, 3, 4, 5};
+        
+        System.out.println("Mảng ban đầu:");
+        printArray(numbers);
+        
+        // Đảo ngược
+        int left = 0;
+        int right = numbers.length - 1;
+        
+        while (left < right) {
+            int temp = numbers[left];
+            numbers[left] = numbers[right];
+            numbers[right] = temp;
+            left++;
+            right--;
+        }
+        
+        System.out.println("Mảng sau đảo ngược:");
+        printArray(numbers);
+    }
+    
+    static void printArray(int[] arr) {
+        for (int num : arr) {
+            System.out.print(num + " ");
+        }
+        System.out.println();
+    }
+}
+\`\`\`
+
+### Bài 3: Tính tổng các số nguyên tố trong mảng
+\`\`\`java
+public class SumPrimes {
+    public static void main(String[] args) {
+        int[] numbers = {2, 4, 7, 10, 11, 15, 17, 20};
+        int sum = 0;
+        
+        for (int num : numbers) {
+            if (isPrime(num)) {
+                System.out.println(num + " là số nguyên tố");
+                sum += num;
+            }
+        }
+        
+        System.out.println("Tổng các số nguyên tố: " + sum);
+    }
+    
+    static boolean isPrime(int n) {
+        if (n < 2) return false;
+        for (int i = 2; i <= Math.sqrt(n); i++) {
+            if (n % i == 0) return false;
+        }
+        return true;
+    }
+}
+\`\`\`
+
+## Tổng kết
+
+Trong bài học này, bạn đã học được:
+- ✅ Khai báo và khởi tạo mảng
+- ✅ Truy cập và duyệt mảng
+- ✅ Các thao tác: tìm kiếm, sắp xếp, đếm
+- ✅ Mảng nhiều chiều
+- ✅ Class Arrays và các phương thức hữu ích
+
+**Bài trước:** [Java Bài 2 - Vòng lặp](/posts/java-bai2/)  
+**Bài tiếp theo:** [Java Bài 4 - Hàm/Phương thức](/posts/java-bai4/)
+
+---
+
+💡 **Lưu ý:** Mảng trong Java có kích thước cố định. Nếu cần linh hoạt hơn, sử dụng ArrayList!`;
+    document.getElementById('md').innerHTML = marked.parse(MD);
+  </script>
+</body>
+</html>
